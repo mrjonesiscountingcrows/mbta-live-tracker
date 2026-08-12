@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTA {{ route_id }} Line — Live</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body>
+  <h1>{{ route_id }} Line — Live</h1>
+
+  <nav class="line-switcher">
+    {% for id in line_ids %}
+      <a href="{{ url_for('show_line', route_id=id) }}" class="{{ 'active' if id == route_id else '' }}">{{ id }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if branch_options %}
+  <select id="branch-select" onchange="location.href = '{{ url_for('show_line', route_id=route_id) }}?branch=' + this.value">
+    {% for key, label, _segs in branch_options %}
+      <option value="{{ key }}" {{ 'selected' if key == current_branch else '' }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  {% endif %}
+
+  <div class="legend">
+    <span><span class="legend-dot direction-0"></span>Outbound</span>
+    <span><span class="legend-dot direction-1"></span>Inbound</span>
+  </div>
+
+  <svg id="map" viewBox="{{ viewbox }}" width="{{ svg_width }}" height="{{ svg_height }}" xmlns="http://www.w3.org/2000/svg">
+    {% for seg_name, points in segment_points.items() %}
+      <polyline class="track" style="stroke: {{ color }}"
+        points="{% for x, y in points %}{{ x }},{{ y }} {% endfor %}" />
+    {% endfor %}
+
+    {% for stop_id, name, x, y, left_label in all_stations %}
+    <g class="station">
+      <circle cx="{{ x }}" cy="{{ y }}" r="4" style="stroke: {{ color }}" />
+      {% if left_label %}
+        <text x="{{ x - 8 }}" y="{{ y + 4 }}" text-anchor="end">{{ name }}</text>
+      {% else %}
+        <text x="{{ x + 8 }}" y="{{ y + 4 }}">{{ name }}</text>
+      {% endif %}
+    </g>
+    {% endfor %}
+
+    <!-- Vehicle arrows get drawn here by map.js on every poll -->
+    <g id="vehicles"></g>
+  </svg>
+
+  <script>
+    const ROUTE_ID = "{{ route_id }}";
+    const BRANCH = "{{ current_branch }}";
+  </script>
+  <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch((err) => {
+      console.warn("Service worker registration failed:", err);
+    });
+  }
+</script>
+</body>
+</html>

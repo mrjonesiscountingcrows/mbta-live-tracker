@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://claude.ai/chat/b58d7aa0-0f9a-4980-905f-bed088d9fe59
+HostUrl=https://claude.ai/api/organizations/9a4d505d-2636-4bcf-8c31-26463591ee7a/conversations/b58d7aa0-0f9a-4980-905f-bed088d9fe59/wiggle/download-file?path=%2Fmnt%2Fuser-data%2Foutputs%2Flist_stops.py

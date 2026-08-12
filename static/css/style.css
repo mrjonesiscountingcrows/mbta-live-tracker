@@ -1,0 +1,101 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #111;
+  color: #eee;
+  text-align: center;
+  margin: 0;
+  padding: 1rem;
+}
+
+#map {
+  display: block;
+  margin: 0 auto;
+}
+
+.track {
+  fill: none;
+  stroke: #da291c; /* overridden per-line via inline style */
+  stroke-width: 4;
+}
+
+.station circle {
+  fill: #111;
+  stroke-width: 2;
+}
+
+.line-switcher {
+  margin-bottom: 0.75rem;
+}
+
+.line-switcher a {
+  color: #aaa;
+  text-decoration: none;
+  margin: 0 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.line-switcher a.active {
+  color: #fff;
+  border-color: #fff;
+}
+
+#branch-select {
+  background: #1a1a1a;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.station text {
+  font-size: 15px;
+  fill: #ccc;
+}
+
+.train {
+  stroke: #000;
+  stroke-width: 1;
+}
+
+/* direction_id 0 = outbound */
+.direction-0 {
+  fill: #ffd200;
+}
+
+/* direction_id 1 = inbound */
+.direction-1 {
+  fill: #00d2ff;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* separate from .direction-0/.direction-1 above, which target SVG fill --
+   HTML elements need background-color instead, since "fill" only works
+   on SVG. This is why the legend dots were invisible before. */
+.legend-dot.direction-0 {
+  background-color: #ffd200;
+}
+
+.legend-dot.direction-1 {
+  background-color: #00d2ff;
+}
